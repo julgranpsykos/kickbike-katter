@@ -202,6 +202,7 @@
   }
   buildSwatches('colors', bikeColor, function (v) { bikeColor = v; }, 'kb_color');
   buildSwatches('shirts', shirtColor, function (v) { shirtColor = v; }, 'kb_shirt');
+  buildSwatches('pants', pantsColor, function (v) { pantsColor = v; }, 'kb_pants');
   if (profileName) {
     document.getElementById('profileName').value = profileName;
     document.getElementById('profileScreen').classList.add('hidden');
@@ -1213,6 +1214,16 @@
     ctx.beginPath(); ctx.moveTo(16, -38); ctx.lineTo(38, -38); ctx.stroke();
     ctx.fillStyle = '#ffcc99';
     ctx.beginPath(); ctx.arc(4, -56 + (jumping ? -4 : 0), 10, 0, Math.PI * 2); ctx.fill();
+    // ögon
+    ctx.fillStyle = '#111';
+    ctx.beginPath(); ctx.arc(0, -58 + (jumping ? -4 : 0), 1.6, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(7, -58 + (jumping ? -4 : 0), 1.6, 0, Math.PI * 2); ctx.fill();
+    // leende
+    ctx.strokeStyle = '#111';
+    ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    ctx.arc(3.5, -54 + (jumping ? -4 : 0), 4, 0.2, Math.PI - 0.2);
+    ctx.stroke();
     ctx.fillStyle = shirtColor;
     ctx.fillRect(-6, -46, 16, 22);
     ctx.fillStyle = pantsColor;
