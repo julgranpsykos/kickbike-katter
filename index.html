@@ -1199,29 +1199,32 @@
 
   function drawScooter(x, y, jumping) {
     ctx.save();
-    ctx.translate(x, y + (ducking ? 14 : 0));
+    ctx.translate(x, y);
     if (slaloming) ctx.rotate(-0.28);
-    if (ducking) ctx.scale(1, 0.72);
     if (flipping || flipRot) ctx.rotate(flipRot);
+    // kickbike – ändras inte vid duck
     ctx.fillStyle = bikeColor;
     ctx.fillRect(-28, -8, 62, 7);
     ctx.fillStyle = '#111';
     ctx.beginPath(); ctx.arc(-18, 2, 8, 0, Math.PI * 2); ctx.fill();
     ctx.beginPath(); ctx.arc(28, 2, 8, 0, Math.PI * 2); ctx.fill();
-
     ctx.strokeStyle = bikeColor;
     ctx.lineWidth = 4;
     ctx.beginPath(); ctx.moveTo(22, -8); ctx.lineTo(26, -38); ctx.stroke();
     ctx.strokeStyle = '#222';
     ctx.lineWidth = 5;
     ctx.beginPath(); ctx.moveTo(16, -38); ctx.lineTo(38, -38); ctx.stroke();
+    // spelare – duckar
+    ctx.save();
+    if (ducking) {
+      ctx.translate(0, 10);
+      ctx.scale(1, 0.7);
+    }
     ctx.fillStyle = '#ffcc99';
     ctx.beginPath(); ctx.arc(4, -56 + (jumping ? -4 : 0), 10, 0, Math.PI * 2); ctx.fill();
-    // ögon
     ctx.fillStyle = '#111';
     ctx.beginPath(); ctx.arc(0, -58 + (jumping ? -4 : 0), 1.6, 0, Math.PI * 2); ctx.fill();
     ctx.beginPath(); ctx.arc(7, -58 + (jumping ? -4 : 0), 1.6, 0, Math.PI * 2); ctx.fill();
-    // leende
     ctx.strokeStyle = '#111';
     ctx.lineWidth = 1.2;
     ctx.beginPath();
@@ -1232,6 +1235,7 @@
     ctx.fillStyle = pantsColor;
     ctx.fillRect(-4, -24, 6, 16);
     ctx.fillRect(6, -24, 6, 16);
+    ctx.restore();
     ctx.restore();
   }
 
