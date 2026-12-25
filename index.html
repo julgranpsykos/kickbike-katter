@@ -496,6 +496,7 @@
       jumping: 'JUMPING',
       muteOn: '🔊',
       muteOff: '🔇',
+      pauseTitle: 'Menu',
       duck: 'Duck',
       jumpBtn: 'Jump',
       pauseHint: 'Q closes the menu',
@@ -1090,9 +1091,10 @@
     spawnTimer--;
     if (spawnTimer <= 0) {
       const roll = Math.random();
-      if (roll < lv.rampChance) spawnRamp();
-      else spawnCat();
-      if (Math.random() < lv.extraCat) spawnCat();
+      const rampOnScreen = ramps.some(function (r) { return r.x > PLAYER_X - 100 && r.x < W + 200; });
+      if (roll < lv.rampChance && !rampOnScreen) spawnRamp();
+      else if (!rampOnScreen) spawnCat();
+      if (!rampOnScreen && Math.random() < lv.extraCat) spawnCat();
       spawnTimer = lv.spawn;
     }
 
@@ -1392,4 +1394,3 @@
 </script>
 </body>
 </html>
-<!-- v2 -->
